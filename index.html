@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provinsi Sulawesi Tengah - Portal Informasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: linear-gradient(135deg, #152a52 0%, #1e3c72 100%);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 600px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3c72" width="1200" height="600"/><path fill="%232a5298" d="M0 300L50 320C100 340 200 380 300 390C400 400 500 380 600 360C700 340 800 320 900 330C1000 340 1100 380 1150 400L1200 420V600H0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ffd700;
+            color: #1e3c72;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: -50px auto 0;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 1rem 0;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: #ffd700;
+            margin: 1rem auto;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 25px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #1e3c72;
+            color: #fff;
+        }
+
+        .tab-btn:hover {
+            background: #2a5298;
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Accordion */
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: #fff;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: #1e3c72;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #e9ecef;
+        }
+
+        .accordion-header.active {
+            background: #1e3c72;
+            color: #fff;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-body.active {
+            max-height: 500px;
+        }
+
+        .accordion-content {
+            padding: 1.5rem;
+            color: #666;
+        }
+
+        /* Image Slider */
+        .slider-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #fff;
+            text-align: center;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .slider-btn:hover {
+            background: #fff;
+        }
+
+        .slider-btn.prev {
+            left: 20px;
+        }
+
+        .slider-btn.next {
+            right: 20px;
+        }
+
+        .slider-dots {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #1e3c72;
+            transform: scale(1.2);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: #000;
+        }
+
+        /* Filter System */
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #1e3c72;
+            color: #fff;
+            border-color: #1e3c72;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 10px rgba(30,60,114,0.2);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e3c72;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1e3c72;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top:hover {
+            background: #2a5298;
+            transform: translateY(-5px);
+        }
+
+        .scroll-top.active {
+            display: flex;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #1e3c72;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span>🏝️</span>
+                <span>SULTENG</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#wisata">Wisata</a></li>
+                <li><a href="#budaya">Budaya</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <h1>Provinsi Sulawesi Tengah</h1>
+            <p>Jelajahi Keindahan dan Kekayaan Budaya Sulawesi Tengah</p>
+            <button class="btn" onclick="scrollToSection('tentang')">Jelajahi Sekarang</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon">🏛️</div>
+            <div class="stat-number" data-target="13">0</div>
+            <div class="stat-label">Kabupaten/Kota</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-number" data-target="3043054">0</div>
+            <div class="stat-label">Jumlah Penduduk</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">📍</div>
+            <div class="stat-number" data-target="61841">0</div>
+            <div class="stat-label">Luas Wilayah (km²)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🏝️</div>
+            <div class="stat-number" data-target="25">0+</div>
+            <div class="stat-label">Destinasi Wisata</div>
+        </div>
+    </section>
+
+    <!-- Tentang Section -->
+    <section class="section" id="tentang">
+        <h2 class="section-title">Tentang Sulawesi Tengah</h2>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'geografi')">Geografi</button>
+            <button class="tab-btn" onclick="openTab(event, 'sejarah')">Sejarah</button>
+            <button class="tab-btn" onclick="openTab(event, 'pemerintahan')">Pemerintahan</button>
+            <button class="tab-btn" onclick="openTab(event, 'ekonomi')">Ekonomi</button>
+        </div>
+
+        <div id="geografi" class="tab-content active">
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666; font-size: 1.1rem; line-height: 1.8;">
+                Sulawesi Tengah adalah sebuah provinsi di Indonesia yang terletak di bagian tengah Pulau Sulawesi. 
+                Provinsi ini memiliki luas wilayah 61.841,29 km² dengan topografi yang beragam mulai dari dataran rendah, 
+                perbukitan, hingga pegunungan. Ibu kota provinsi ini adalah Kota Palu yang terletak di pesisir Teluk Palu.
+            </p>
+        </div>
+
+        <div id="sejarah" class="tab-content">
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666; font-size: 1.1rem; line-height: 1.8;">
+                Sulawesi Tengah dibentuk berdasarkan Undang-Undang Nomor 13 Tahun 1964 tentang Penetapan Peraturan Pemerintah 
+                Pengganti Undang-Undang Nomor 2 Tahun 1964. Wilayah ini memiliki sejarah panjang dengan berbagai kerajaan 
+                lokal seperti Kerajaan Banawa, Kerajaan Sigi, dan Kerajaan Palu yang berperan penting dalam perkembangan daerah.
+            </p>
+        </div>
+
+        <div id="pemerintahan" class="tab-content">
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666; font-size: 1.1rem; line-height: 1.8;">
+                Sulawesi Tengah terbagi menjadi 13 kabupaten/kota yang terdiri dari 12 kabupaten dan 1 kota. 
+                Pemerintahan dipimpin oleh seorang Gubernur yang dipilih secara langsung oleh rakyat untuk masa jabatan 5 tahun. 
+                Sistem pemerintahan mengacu pada Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah.
+            </p>
+        </div>
+
+        <div id="ekonomi" class="tab-content">
+            <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #666; font-size: 1.1rem; line-height: 1.8;">
+                Ekonomi Sulawesi Tengah didominasi oleh sektor pertanian, perkebunan, dan perikanan. 
+                Komoditas unggulan meliputi kakao, kelapa, padi, jagung, dan hasil laut. 
+                Sektor pariwisata juga terus berkembang dengan berbagai destinasi alam yang eksotis dan kekayaan budaya yang unik.
+            </p>
+        </div>
+    </section>
+
+    <!-- Wisata Section -->
+    <section class="section" id="wisata" style="background: #f8f9fa;">
+        <h2 class="section-title">Destinasi Wisata</h2>
+        
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari destinasi wisata..." onkeyup="searchDestination()">
+            <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterDestinations('semua')">Semua</button>
+            <button class="filter-btn" onclick="filterDestinations('alam')">Alam</button>
+            <button class="filter-btn" onclick="filterDestinations('pantai')">Pantai</button>
+            <button class="filter-btn" onclick="filterDestinations('taman')">Taman Nasional</button>
+            <button class="filter-btn" onclick="filterDestinations('budaya')">Budaya</button>
+        </div>
+
+        <div class="cards-grid" id="wisataGrid">
+            <div class="card" data-category="taman" onclick="openModal('togean')">
+                <div class="card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">🏝️</div>
+                <div class="card-content">
+                    <h3 class="card-title">Kepulauan Togean</h3>
+                    <p class="card-text">Surga tersembunyi dengan keindahan bawah laut yang memukau dan pantai pasir putih yang eksotis.</p>
+                </div>
+            </div>
+            <div class="card" data-category="taman" onclick="openModal('lore')">
+                <div class="card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🌲</div>
+                <div class="card-content">
+                    <h3 class="card-title">Taman Nasional Lore Lindu</h3>
+                    <p class="card-text">Habitat berbagai flora dan fauna endemik dengan megalitikum kuno yang misterius.</p>
+                </div>
+            </div>
+            <div class="card" data-category="pantai" onclick="openModal('tanjung')">
+                <div class="card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🏖️</div>
+                <div class="card-content">
+                    <h3 class="card-title">Pantai Tanjung Karang</h3>
+                    <p class="card-text">Pantai dengan pemandangan sunset yang spektakuler dan air laut yang jernih.</p>
+                </div>
+            </div>
+            <div class="card" data-category="alam" onclick="openModal('saluopa')">
+                <div class="card-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">💧</div>
+                <div class="card-content">
+                    <h3 class="card-title">Air Terjun Saluopa</h3>
+                    <p class="card-text">Air terjun bertingkat 12 dengan ketinggian mencapai 150 meter di tengah hutan tropis.</p>
+                </div>
+            </div>
+            <div class="card" data-category="alam" onclick="openModal('poso')">
+                <div class="card-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">🌊</div>
+                <div class="card-content">
+                    <h3 class="card-title">Danau Poso</h3>
+                    <p class="card-text">Danau terdalam ketiga di Indonesia dengan keindahan alam yang memesona.</p>
+                </div>
+            </div>
+            <div class="card" data-category="budaya" onclick="openModal('bada')">
+                <div class="card-image" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">🗿</div>
+                <div class="card-content">
+                    <h3 class="card-title">Lembah Bada</h3>
+                    <p class="card-text">Situs megalitikum dengan patung-patung batu kuno yang penuh misteri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slider Section -->
+    <section class="section">
+        <h2 class="section-title">Galeri Keindahan Sulteng</h2>
+        <div class="slider-container">
+            <button class="slider-btn prev" onclick="moveSlide(-1)">❮</button>
+            <div class="slider" id="slider">
+                <div class="slide" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div>
+                        <h3>Kepulauan Togean</h3>
+                        <p>Surga Diving Indonesia</p>
+                    </div>
+                </div>
+                <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div>
+                        <h3>Taman Nasional Lore Lindu</h3>
+                        <p>Warisan Megalitikum</p>
+                    </div>
+                </div>
+                <div class="slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div>
+                        <h3>Pantai Tanjung Karang</h3>
+                        <p>Sunset Terindah</p>
+                    </div>
+                </div>
+                <div class="slide" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <div>
+                        <h3>Air Terjun Saluopa</h3>
+                        <p>12 Tingkat Keajaiban</p>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn next" onclick="moveSlide(1)">❯</button>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+    </section>
+
+    <!-- Budaya Section -->
+    <section class="section" id="budaya" style="background: #f8f9fa;">
+        <h2 class="section-title">Budaya & Tradisi</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Suku Kaili</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        Suku Kaili adalah suku terbesar di Sulawesi Tengah yang mendiami wilayah Kota Palu dan sekitarnya. 
+                        Mereka memiliki tradisi unik seperti tarian Dero dan Tari Lumense, serta rumah adat Souraja yang khas.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Tari Tradisional</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        Sulawesi Tengah memiliki berbagai tarian tradisional seperti Tari Lumense (tarian penyambutan), 
+                        Tari Dero (tarian perang), dan Tari Pamonte (tarian syukuran panen). Setiap tarian memiliki makna filosofis yang dalam.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Kerajinan Tangan</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        Kerajinan khas meliputi tenun ikat Donggala yang terkenal, anyaman rotan, dan ukiran kayu. 
+                        Motif tenun Donggala memiliki corak geometris yang unik dan penuh makna simbolis.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Kuliner Khas</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        Makanan khas Sulteng antara lain Kaledo (sup kaki sapi), Uta Kelo (sayur daun kelor), 
+                        Lalampa (kue tradisional dari jagung), dan Palumara (ikan bakar khas Palu).
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Festival & Upacara Adat</span>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        Festival tahunan seperti Festival Teluk Palu dan Pesta Kesenian Rakyat menjadi ajang pelestarian budaya. 
+                        Upacara adat seperti Naposogimayu (syukuran panen) masih dijaga hingga kini.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="kontak">
+        <h2 class="section-title">Hubungi Kami</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="text" id="nama" placeholder="Nama Lengkap" required 
+                           style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="email" id="email" placeholder="Email" required 
+                           style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <textarea id="pesan" placeholder="Pesan Anda" rows="5" required 
+                              style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1rem; resize: vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tentang Kami</h3>
+                <p>Portal informasi resmi Provinsi Sulawesi Tengah untuk mempromosikan pariwisata, budaya, dan potensi daerah.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Link Cepat</h3>
+                <p><a href="#beranda" style="color: #fff; text-decoration: none;">Beranda</a></p>
+                <p><a href="#tentang" style="color: #fff; text-decoration: none;">Tentang</a></p>
+                <p><a href="#wisata" style="color: #fff; text-decoration: none;">Wisata</a></p>
+                <p><a href="#budaya" style="color: #fff; text-decoration: none;">Budaya</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontak</h3>
+                <p>📍 Jl. R.A. Kartini No.14, Palu</p>
+                <p>📞 (0451) 421731</p>
+                <p>✉️ info@sulteng.go.id</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Provinsi Sulawesi Tengah. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        ↑
+    </div>
+
+    <script>
+        // Animated Counter for Statistics
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString('id-ID');
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString('id-ID') + (counter.getAttribute('data-target') === '25' ? '+' : '');
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        // Intersection Observer for Counter Animation
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll to Top Button
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                scrollTop.classList.add('active');
+            } else {
+                scrollTop.classList.remove('active');
+            }
+        });
+
+        // Smooth Scroll
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Tab System
+        function openTab(evt, tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Accordion System
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const body = header.nextElementSibling;
+            const allHeaders = document.querySelectorAll('.accordion-header');
+            const allBodies = document.querySelectorAll('.accordion-body');
+
+            // Close all other accordions
+            allHeaders.forEach(h => {
+                if (h !== header) {
+                    h.classList.remove('active');
+                }
+            });
+            allBodies.forEach(b => {
+                if (b !== body) {
+                    b.classList.remove('active');
+                }
+            });
+
+            // Toggle current accordion
+            header.classList.toggle('active');
+            body.classList.toggle('active');
+        }
+
+        // Image Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            if (n >= totalSlides) currentSlide = 0;
+            if (n < 0) currentSlide = totalSlides - 1;
+            
+            const slider = document.getElementById('slider');
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            updateDots();
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+
+        function currentSlideFunc(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        // Create Slider Dots
+        function createDots() {
+            const dotsContainer = document.getElementById('sliderDots');
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                dot.onclick = () => currentSlideFunc(i);
+                dotsContainer.appendChild(dot);
+            }
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Auto Slide
+        let slideInterval = setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+
+        // Pause on hover
+        document.querySelector('.slider-container').addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+
+        document.querySelector('.slider-container').addEventListener('mouseleave', () => {
+            slideInterval = setInterval(() => {
+                moveSlide(1);
+            }, 5000);
+        });
+
+        createDots();
+
+        // Modal System
+        const modalData = {
+            togean: {
+                title: 'Kepulauan Togean',
+                content: `
+                    <h2 style="color: #1e3c72; margin-bottom: 1rem;">Kepulauan Togean</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        Kepulauan Togean adalah surga tersembunyi di Sulawesi Tengah yang terdiri dari 56 pulau. 
+                        Terletak di Teluk Tomini, kepulauan ini menawarkan keindahan bawah laut yang luar biasa dengan 
+                        terumbu karang yang masih sangat alami.
+                    </p>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Aktivitas:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Snorkeling dan diving di spot-spot terbaik</li>
+                        <li>Island hopping mengunjungi pulau-pulau cantik</li>
+                        <li>Berenang bersama ubur-ubur tanpa sengat di Mariona</li>
+                        <li>Menikmati sunset di Pantai Tanjung Keramat</li>
+                        <li>Mengunjungi desa tradisional Bajo</li>
+                    </ul>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Fasilitas:</h3>
+                    <p style="line-height: 1.8;">
+                        Tersedia berbagai homestay dan resort dengan harga terjangkau hingga kelas menengah. 
+                        Akses ke kepulauan ini bisa melalui Ampana menggunakan kapal ferry atau speedboat.
+                    </p>
+                `
+            },
+            lore: {
+                title: 'Taman Nasional Lore Lindu',
+                content: `
+                    <h2 style="color: #1e3c72; margin-bottom: 1rem;">Taman Nasional Lore Lindu</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        Taman Nasional Lore Lindu merupakan kawasan konservasi seluas 217.991 hektar yang menjadi habitat 
+                        77 jenis burung endemik Sulawesi dan berbagai mamalia langka seperti anoa dan babirusa.
+                    </p>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Daya Tarik Utama:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Patung-patung megalitikum berusia ribuan tahun</li>
+                        <li>Danau Lindu dengan pemandangan yang memukau</li>
+                        <li>Trekking melalui hutan hujan tropis</li>
+                        <li>Bird watching untuk pengamat burung</li>
+                        <li>Air terjun Wera yang eksotis</li>
+                    </ul>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Tips Berkunjung:</h3>
+                    <p style="line-height: 1.8;">
+                        Waktu terbaik berkunjung adalah April-Oktober saat musim kemarau. 
+                        Disarankan menggunakan pemandu lokal untuk trekking dan pastikan membawa perlengkapan yang memadai.
+                    </p>
+                `
+            },
+            tanjung: {
+                title: 'Pantai Tanjung Karang',
+                content: `
+                    <h2 style="color: #1e3c72; margin-bottom: 1rem;">Pantai Tanjung Karang</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        Pantai Tanjung Karang terletak di Donggala, sekitar 34 km dari Kota Palu. 
+                        Pantai ini terkenal dengan pasir putihnya yang lembut dan air laut yang jernih kebiruan.
+                    </p>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Keunggulan:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Pemandangan sunset yang spektakuler</li>
+                        <li>Air laut yang tenang cocok untuk berenang</li>
+                        <li>Spot snorkeling dengan terumbu karang cantik</li>
+                        <li>Warung-warung seafood dengan harga terjangkau</li>
+                        <li>Fasilitas lengkap untuk wisatawan</li>
+                    </ul>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Akses:</h3>
+                    <p style="line-height: 1.8;">
+                        Dapat ditempuh dengan kendaraan pribadi atau transportasi umum dari Palu sekitar 45 menit perjalanan. 
+                        Tiket masuk sangat terjangkau dan area parkir luas tersedia.
+                    </p>
+                `
+            },
+            saluopa: {
+                title: 'Air Terjun Saluopa',
+                content: `
+                    <h2 style="color: #1e3c72; margin-bottom: 1rem;">Air Terjun Saluopa</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        Air Terjun Saluopa adalah air terjun tertinggi di Sulawesi Tengah dengan 12 tingkatan 
+                        dan ketinggian total mencapai 150 meter. Terletak di Kabupaten Poso, dikelilingi hutan tropis yang asri.
+                    </p>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Pengalaman Unik:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Trekking menyusuri 12 tingkat air terjun</li>
+                        <li>Berenang di kolam alami yang segar</li>
+                        <li>Fotografi landscape yang menakjubkan</li>
+                        <li>Menikmati kesegaran hutan hujan tropis</li>
+                        <li>Piknik di area yang telah disediakan</li>
+                    </ul>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Informasi Penting:</h3>
+                    <p style="line-height: 1.8;">
+                        Perjalanan dari Poso memakan waktu sekitar 2 jam. Gunakan alas kaki yang nyaman karena medan cukup menantang. 
+                        Tersedia pemandu lokal yang siap membantu perjalanan Anda.
+                    </p>
+                `
+            },
+            poso: {
+                title: 'Danau Poso',
+                content: `
+                    <h2 style="color: #1e3c72; margin-bottom: 1rem;">Danau Poso</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        Danau Poso adalah danau terdalam ketiga di Indonesia dengan kedalaman 450 meter. 
+                        Danau seluas 32.300 hektar ini memiliki air yang sangat jernih dan dikelilingi pegunungan yang indah.
+                    </p>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Aktivitas Wisata:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Berperahu mengelilingi danau</li>
+                        <li>Memancing ikan endemik seperti ikan banja</li>
+                        <li>Camping di tepi danau</li>
+                        <li>Mengunjungi desa-desa di sekitar danau</li>
+                        <li>Menikmati kuliner ikan air tawar khas Poso</li>
+                    </ul>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Legenda:</h3>
+                    <p style="line-height: 1.8;">
+                        Masyarakat lokal meyakini bahwa danau ini memiliki penunggu mistis. 
+                        Terdapat berbagai cerita rakyat yang menarik tentang asal-usul danau ini yang masih dipercaya hingga kini.
+                    </p>
+                `
+            },
+            bada: {
+                title: 'Lembah Bada',
+                content: `
+                    <h2 style="color: #1e3c72; margin-bottom: 1rem;">Lembah Bada</h2>
+                    <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        Lembah Bada merupakan situs megalitikum yang menyimpan ratusan patung batu kuno (Kalamba) 
+                        dengan berbagai bentuk dan ukuran. Beberapa patung mencapai tinggi 4 meter dan berbobot puluhan ton.
+                    </p>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Misteri Megalitikum:</h3>
+                    <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                        <li>Patung-patung dengan ekspresi wajah yang unik</li>
+                        <li>Kalamba (tempayan batu) sebagai wadah pemakaman</li>
+                        <li>Teknologi pembuatan yang masih misterius</li>
+                        <li>Usia diperkirakan lebih dari 5000 tahun</li>
+                        <li>Tersebar di area yang luas</li>
+                    </ul>
+                    <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem;">Petualangan:</h3>
+                    <p style="line-height: 1.8;">
+                        Untuk mencapai Lembah Bada diperlukan perjalanan trekking yang cukup menantang. 
+                        Namun pemandangan lembah yang hijau dan patung-patung megalitikum yang misterius 
+                        akan membayar semua usaha Anda. Disarankan menggunakan pemandu lokal dan bermalam di desa.
+                    </p>
+                `
+            }
+        };
+
+        function openModal(destination) {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+            
+            const data = modalData[destination];
+            if (data) {
+                modalContent.innerHTML = data.content;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Filter Destinations
+        function filterDestinations(category) {
+            const cards = document.querySelectorAll('.card');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            // Update active button
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter cards with animation
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (category === 'semua' || cardCategory === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Search Functionality
+        function searchDestination() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toUpperCase();
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent;
+                const text = card.querySelector('.card-text').textContent;
+                const fullText = title + ' ' + text;
+
+                if (fullText.toUpperCase().indexOf(filter) > -1) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Form Submit Handler
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const pesan = document.getElementById('pesan').value;
+
+            // Simulate form submission
+            const btn = event.target.querySelector('.btn');
+            const originalText = btn.textContent;
+            btn.innerHTML = '<span class="loading"></span> Mengirim...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert(`Terima kasih ${nama}!\n\nPesan Anda telah diterima.\nKami akan menghubungi Anda melalui ${email} segera.`);
+                btn.textContent = '✓ Pesan Terkirim!';
+                btn.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    btn.textContent = originalText;
+                    btn.style.background = '#ffd700';
+                    btn.disabled = false;
+                }, 2000);
+            }, 1500);
+        }
+
+        // Lazy Loading for Images (simulation)
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.card');
+            
+            const cardObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.5s ease';
+                cardObserver.observe(card);
+            });
+        });
+
+        // Add hover effect sound (visual feedback)
+        document.querySelectorAll('.btn, .card, .tab-btn, .filter-btn').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+            });
+        });
+
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Dynamic Year in Footer
+        const currentYear = new Date().getFullYear();
+        document.querySelector('.footer-bottom p').innerHTML = 
+            `&copy; ${currentYear} Provinsi Sulawesi Tengah. All Rights Reserved.`;
+
+        // Add typing effect to hero subtitle
+        const heroSubtitle = document.querySelector('.hero p');
+        const text = heroSubtitle.textContent;
+        heroSubtitle.textContent = '';
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                heroSubtitle.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        setTimeout(typeWriter, 500);
+
+        // Console Easter Egg
+        console.log('%c🏝️ Selamat Datang di Website Sulawesi Tengah! ', 
+            'background: #1e3c72; color: #ffd700; font-size: 20px; padding: 10px;');
+        console.log('%cTerima kasih telah mengunjungi website kami!', 
+            'color: #1e3c72; font-size: 14px;');
+
+        // Random Quote Generator
+        const quotes = [
+            'Sulawesi Tengah: Surga Tersembunyi di Indonesia',
+            'Keindahan Alam yang Memukau, Budaya yang Mempesona',
+            'Jelajahi Pesona Sulawesi Tengah',
+            'Dari Togean hingga Lore Lindu, Petualangan Menanti',
+            'Kearifan Lokal, Keindahan Universal'
+        ];
+
+        function changeQuote() {
+            const heroP = document.querySelector('.hero p');
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            
+            heroP.style.opacity = '0';
+            setTimeout(() => {
+                heroP.textContent = randomQuote;
+                heroP.style.opacity = '1';
+            }, 500);
+        }
+
+        // Change quote every 10 seconds
+        setInterval(changeQuote, 10000);
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                moveSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                moveSlide(1);
+            } else if (e.key === 'Escape') {
+                closeModal();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                scrollToTop();
+            }
+        });
+
+        // Mouse Trail Effect (Subtle)
+        let mouseTrail = [];
+        const maxTrailLength = 10;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseTrail.push({ x: e.clientX, y: e.clientY, time: Date.now() });
+            
+            if (mouseTrail.length > maxTrailLength) {
+                mouseTrail.shift();
+            }
+        });
+
+        // Visitor Counter (Simulated)
+        function updateVisitorCount() {
+            const visitorCount = localStorage.getItem('visitorCount') || 0;
+            const newCount = parseInt(visitorCount) + 1;
+            localStorage.setItem('visitorCount', newCount);
+            
+            console.log(`%c👥 Pengunjung ke-${newCount}`, 'color: #1e3c72; font-size: 12px;');
+        }
+
+        updateVisitorCount();
+
+        // Dark Mode Toggle (Bonus Feature)
+        let darkMode = false;
+
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            
+            if (darkMode) {
+                document.body.style.background = '#1a1a1a';
+                document.body.style.color = '#f0f0f0';
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.background = '#2a2a2a';
+                });
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.background = '#333';
+                    card.style.color = '#f0f0f0';
+                });
+            } else {
+                document.body.style.background = '#fff';
+                document.body.style.color = '#333';
+                document.querySelectorAll('.section').forEach(section => {
+                    section.style.background = '';
+                });
+                document.querySelectorAll('.card').forEach(card => {
+                    card.style.background = '#fff';
+                    card.style.color = '#333';
+                });
+            }
+        }
+
+        // Add Dark Mode Toggle Button
+        const darkModeBtn = document.createElement('button');
+        darkModeBtn.innerHTML = '🌙';
+        darkModeBtn.style.cssText = `
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #1e3c72;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        `;
+        darkModeBtn.onclick = () => {
+            toggleDarkMode();
+            darkModeBtn.innerHTML = darkMode ? '☀️' : '🌙';
+        };
+        document.body.appendChild(darkModeBtn);
+
+        // Progress Bar on Scroll
+        const progressBar = document.createElement('div');
+        progressBar.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffd700, #ff6b6b);
+            width: 0%;
+            z-index: 9999;
+            transition: width 0.1s;
+        `;
+        document.body.appendChild(progressBar);
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            progressBar.style.width = scrolled + '%';
+        });
+
+        // Floating Action Menu
+        const floatingMenu = document.createElement('div');
+        floatingMenu.style.cssText = `
+            position: fixed;
+            bottom: 150px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 998;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.3s;
+        `;
+
+        const menuItems = [
+            { icon: '📧', text: 'Email', action: () => window.location.href = 'mailto:info@sulteng.go.id' },
+            { icon: '📱', text: 'WhatsApp', action: () => window.open('https://wa.me/62451421731', '_blank') },
+            { icon: '📍', text: 'Maps', action: () => window.open('https://maps.google.com/?q=Palu,Sulawesi+Tengah', '_blank') }
+        ];
+
+        menuItems.forEach(item => {
+            const btn = document.createElement('button');
+            btn.innerHTML = item.icon;
+            btn.title = item.text;
+            btn.style.cssText = `
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                border: none;
+                background: #2a5298;
+                color: #fff;
+                font-size: 20px;
+                cursor: pointer;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                transition: all 0.3s;
+            `;
+            btn.onmouseover = () => {
+                btn.style.transform = 'scale(1.1)';
+                btn.style.background = '#1e3c72';
+            };
+            btn.onmouseout = () => {
+                btn.style.transform = 'scale(1)';
+                btn.style.background = '#2a5298';
+            };
+            btn.onclick = item.action;
+            floatingMenu.appendChild(btn);
+        });
+
+        document.body.appendChild(floatingMenu);
+
+        // Show floating menu on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                floatingMenu.style.opacity = '1';
+                floatingMenu.style.transform = 'translateX(0)';
+            } else {
+                floatingMenu.style.opacity = '0';
+                floatingMenu.style.transform = 'translateX(100px)';
+            }
+        });
+
+        // Weather Widget (Simulated)
+        const weatherWidget = document.createElement('div');
+        weatherWidget.style.cssText = `
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: none;
+            animation: fadeIn 0.5s;
+        `;
+
+        const weatherData = [
+            { city: 'Palu', temp: 32, condition: '☀️ Cerah' },
+            { city: 'Poso', temp: 28, condition: '⛅ Berawan' },
+            { city: 'Toli-Toli', temp: 30, condition: '☀️ Cerah' }
+        ];
+
+        const randomWeather = weatherData[Math.floor(Math.random() * weatherData.length)];
+        weatherWidget.innerHTML = `
+            <div style="font-size: 12px; color: #666; margin-bottom: 5px;">Cuaca Hari Ini</div>
+            <div style="font-size: 24px; font-weight: bold; color: #1e3c72;">${randomWeather.temp}°C</div>
+            <div style="font-size: 14px; color: #666;">${randomWeather.condition}</div>
+            <div style="font-size: 12px; color: #999; margin-top: 5px;">${randomWeather.city}</div>
+            <button onclick="this.parentElement.style.display='none'" style="
+                position: absolute;
+                top: 5px;
+                right: 10px;
+                background: none;
+                border: none;
+                cursor: pointer;
+                font-size: 16px;
+                color: #999;
+            ">×</button>
+        `;
+
+        document.body.appendChild(weatherWidget);
+
+        // Show weather widget after 3 seconds
+        setTimeout(() => {
+            weatherWidget.style.display = 'block';
+        }, 3000);
+
+        // Auto-hide weather widget after 10 seconds
+        setTimeout(() => {
+            if (weatherWidget.style.display === 'block') {
+                weatherWidget.style.opacity = '0';
+                setTimeout(() => {
+                    weatherWidget.style.display = 'none';
+                    weatherWidget.style.opacity = '1';
+                }, 500);
+            }
+        }, 13000);
+
+        // Image Preloader
+        function preloadImages() {
+            const images = document.querySelectorAll('.card-image');
+            images.forEach(img => {
+                img.style.backgroundSize = 'cover';
+                img.style.backgroundPosition = 'center';
+            });
+        }
+
+        preloadImages();
+
+        // Custom Context Menu (Right Click)
+        document.addEventListener('contextmenu', (e) => {
+            if (e.target.classList.contains('card')) {
+                e.preventDefault();
+                
+                const menu = document.createElement('div');
+                menu.style.cssText = `
+                    position: fixed;
+                    top: ${e.clientY}px;
+                    left: ${e.clientX}px;
+                    background: #fff;
+                    border-radius: 8px;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                    padding: 10px 0;
+                    z-index: 10000;
+                    min-width: 150px;
+                `;
+                
+                const options = ['Lihat Detail', 'Bagikan', 'Simpan'];
+                options.forEach(option => {
+                    const item = document.createElement('div');
+                    item.textContent = option;
+                    item.style.cssText = `
+                        padding: 10px 20px;
+                        cursor: pointer;
+                        transition: background 0.2s;
+                    `;
+                    item.onmouseover = () => item.style.background = '#f0f0f0';
+                    item.onmouseout = () => item.style.background = 'transparent';
+                    item.onclick = () => {
+                        alert(`${option} - Fitur akan segera tersedia!`);
+                        document.body.removeChild(menu);
+                    };
+                    menu.appendChild(item);
+                });
+                
+                document.body.appendChild(menu);
+                
+                setTimeout(() => {
+                    document.addEventListener('click', function removeMenu() {
+                        if (menu.parentElement) {
+                            document.body.removeChild(menu);
+                        }
+                        document.removeEventListener('click', removeMenu);
+                    });
+                }, 100);
+            }
+        });
+
+        // Print Page Function
+        function printPage() {
+            window.print();
+        }
+
+        // Share Function
+        async function shareWebsite() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Provinsi Sulawesi Tengah',
+                        text: 'Jelajahi keindahan Sulawesi Tengah!',
+                        url: window.location.href
+                    });
+                } catch (err) {
+                    console.log('Share cancelled');
+                }
+            } else {
+                alert('URL: ' + window.location.href + '\n\nSalin URL ini untuk berbagi!');
+            }
+        }
+
+        // Add share button to hero
+        const shareBtn = document.createElement('button');
+        shareBtn.innerHTML = '📤 Bagikan';
+        shareBtn.className = 'btn';
+        shareBtn.style.marginLeft = '10px';
+        shareBtn.onclick = shareWebsite;
+        document.querySelector('.hero-content').appendChild(shareBtn);
+
+        // Performance Monitor
+        window.addEventListener('load', () => {
+            const loadTime = performance.now();
+            console.log(`%c⚡ Website loaded in ${Math.round(loadTime)}ms`, 
+                'color: #28a745; font-size: 12px;');
+        });
+
+        // Auto-save form data
+        const formInputs = document.querySelectorAll('#contactForm input, #contactForm textarea');
+        formInputs.forEach(input => {
+            // Load saved data
+            const savedValue = localStorage.getItem(`form_${input.id}`);
+            if (savedValue) {
+                input.value = savedValue;
+            }
+            
+            // Save on input
+            input.addEventListener('input', () => {
+                localStorage.setItem(`form_${input.id}`, input.value);
+            });
+        });
+
+        // Clear saved data after successful submit
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            setTimeout(() => {
+                formInputs.forEach(input => {
+                    localStorage.removeItem(`form_${input.id}`);
+                });
+            }, 2000);
+        });
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 80px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#1e3c72'};
+                color: #fff;
+                padding: 15px 30px;
+                border-radius: 50px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideDown 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Show welcome notification
+        setTimeout(() => {
+            showNotification('🏝️ Selamat datang di Website Sulawesi Tengah!', 'info');
+        }, 1000);
+
+        // Add CSS animations for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from {
+                    transform: translateX(-50%) translateY(-100px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(-50%) translateY(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes slideUp {
+                from {
+                    transform: translateX(-50%) translateY(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(-50%) translateY(-100px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Easter Egg: Konami Code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.animation = 'rainbow 2s infinite';
+                showNotification('🎉 Easter Egg Found! You are awesome!', 'success');
+                
+                const rainbowStyle = document.createElement('style');
+                rainbowStyle.textContent = `
+                    @keyframes rainbow {
+                        0% { filter: hue-rotate(0deg); }
+                        100% { filter: hue-rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(rainbowStyle);
+                
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                }, 2000);
+            }
+        });
+
+        // Add accessibility features
+        document.querySelectorAll('button, a').forEach(element => {
+            if (!element.getAttribute('aria-label')) {
+                element.setAttribute('aria-label', element.textContent || 'Button');
+            }
+        });
+
+        // Log all JavaScript features loaded
+        console.log('%c✅ Fitur JavaScript yang Aktif:', 'color: #28a745; font-weight: bold; font-size: 14px;');
+        console.log('• Counter Animation\n• Parallax Effect\n• Tab System\n• Accordion\n• Image Slider\n• Modal System\n• Filter & Search\n• Form Validation\n• Dark Mode\n• Progress Bar\n• Floating Menu\n• Weather Widget\n• Notification System\n• Keyboard Navigation\n• Auto-save Form\n• Share Function\n• Easter Eggs');
+
+    </script>
+</body>
+</html>
